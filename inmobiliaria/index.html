@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vivana</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E3A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vivana">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../iconos/icono-192.png">
+<link rel="icon" href="../iconos/icono-192.png">
+<style>
+:root{color-scheme:light;--fondo:#EFF3F4;--papel:#fff;--tinta:#10262F;--suave:#5A6F78;--linea:#D5DFE2;--marca:#0E3A4A;
+--interesados:#1665A8;--inmuebles:#A85A12;--visitas:#7440A6;--propietarios:#0B7A75;--dinero:#1C7C3C;--ajustes:#4A5D66;--mal:#B3261E;--bien:#1C7C3C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #6FB4DC;outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{max-width:640px;margin:0 auto;padding:0 14px calc(92px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;margin:0 -14px 14px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--marca);color:#fff;display:flex;align-items:center;gap:6px}
+header h1{font-size:21px;line-height:1.2;margin:0;flex:1;font-weight:650;letter-spacing:-.01em}
+header button{width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.ejemplo{font-size:13px;border:1px solid #8FB3C0;border-radius:99px;padding:3px 10px}
+h2{font-size:15px;margin:22px 2px 8px;display:flex;gap:8px;align-items:center;color:var(--c,var(--tinta))}
+h2 b{margin-left:auto;font-variant-numeric:tabular-nums}
+.t{background:var(--papel);border:1px solid var(--linea);border-left:4px solid var(--c,var(--linea));border-radius:12px;margin-bottom:9px;overflow:hidden}
+.cab{display:flex;width:100%;gap:12px;align-items:center;padding:12px;min-height:60px}
+.cab .tx{flex:1;min-width:0}
+.cab strong,.cab span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cab strong{font-weight:620}.cab span{font-size:14px;color:var(--suave)}
+.cab em{font-style:normal;font-size:13px;font-weight:600;color:var(--c);white-space:nowrap}
+.cab img,.cab .sin{width:52px;height:52px;border-radius:9px;object-fit:cover;flex:none}
+.sin{display:grid;place-items:center;background:#F3E9DE;color:var(--inmuebles)}
+.det{padding:2px 12px 12px;border-top:1px solid var(--linea)}
+.f{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #EAF0F1;font-size:15px}
+.f span{color:var(--suave);flex:none;width:112px}.f div{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.bs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:1.5px solid currentColor;border-radius:11px;color:var(--c,var(--marca));font-weight:600;font-size:15px;background:#fff;text-decoration:none}
+.b.mal{color:var(--mal)}.b.bien{color:var(--bien)}.b.ancho{width:100%}
+.p{display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border:1px solid #A9BBC2;border-radius:99px;background:#fff;font-size:15px}
+.p.si{border:2px solid var(--c,var(--marca));color:var(--c,var(--marca));font-weight:650}
+.ps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.enc{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #EAF0F1}
+.enc div{flex:1;min-width:0;font-size:15px}.enc small{display:block;color:var(--suave);font-size:13px}
+.busca{width:100%;height:46px;border:1px solid #A9BBC2;border-radius:99px;padding:0 17px;background:#fff;font-size:16px;margin-bottom:10px}
+.vacio{padding:18px 14px;border:1px dashed #A9BBC2;border-radius:12px;color:var(--suave)}
+nav{position:fixed;z-index:6;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:12px;color:var(--suave);position:relative;min-height:58px}
+nav button.si{color:var(--c);font-weight:650}
+nav i{position:absolute;top:5px;left:calc(50% + 7px);min-width:18px;height:18px;border-radius:9px;background:var(--mal);color:#fff;font:600 11px/18px sans-serif;text-align:center;padding:0 4px}
+.modal{position:fixed;inset:0;z-index:20;background:var(--fondo);overflow-y:auto;overscroll-behavior:contain}
+.modal>.in{max-width:640px;margin:0 auto;padding:0 14px 110px}
+.modal header{background:var(--c,var(--marca))}
+.pie{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linea);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:21}
+.pie .b{max-width:612px;margin:0 auto;display:flex}
+label.c,.c{display:block;margin-bottom:15px}
+.c>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.c input,.c textarea,.c select{width:100%;min-height:46px;border:1px solid #A9BBC2;border-radius:14px;padding:10px 14px;background:#fff;font-size:16px}
+.c textarea{min-height:110px;resize:vertical}
+.capa{position:fixed;inset:0;z-index:15;background:#0A1D2666;display:flex;align-items:flex-end}
+.capa>div{background:#fff;width:100%;max-width:640px;margin:0 auto;border-radius:18px 18px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom))}
+.op{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;border-bottom:1px solid #EAF0F1;color:var(--c);font-weight:600}
+.op b{margin-left:auto}
+.aviso{position:fixed;z-index:30;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:612px;margin:0 auto;background:var(--tinta);color:#fff;border-radius:12px;padding:8px 8px 8px 15px;display:flex;align-items:center;gap:10px;min-height:54px}
+.aviso span{flex:1}.aviso button{color:#9ED6F5;font-weight:650;min-height:42px;padding:0 12px}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cifras .t{padding:12px;margin:0}.cifras span{font-size:14px;color:var(--suave)}.cifras b{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}.fotos>div{position:relative;width:calc(33.33% - 6px);aspect-ratio:1}.fotos img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.fotos button{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--mal);display:grid;place-items:center}
+.casa{background:#fff;border:1px solid var(--linea);border-radius:16px;overflow:hidden;margin-bottom:13px}
+.casa.si{outline:3px solid var(--inmuebles)}
+.casa img,.casa .sin{width:100%;height:190px;object-fit:cover;display:grid;border-radius:0}.casa .sin svg{width:54px;height:54px}
+.casa>.info{padding:13px}.casa strong{font-size:20px}.casa p{margin:3px 0 0;color:var(--suave)}
+.pub{max-width:560px;margin:0 auto;padding:0 16px 40px}.pub .top{padding:30px 0 18px}.pub h1{font-size:30px;line-height:1.12;letter-spacing:-.025em;margin:16px 0 8px;text-wrap:balance}
+.marca{font-weight:750;font-size:21px;letter-spacing:-.02em;color:var(--marca);display:flex;gap:9px;align-items:center}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:15px}.ck input{width:24px;height:24px;flex:none;margin:0}
+.err{color:var(--mal);font-weight:600}
+.entrar{max-width:400px;margin:0 auto;padding:16vh 20px 30px}.entrar h1{font-size:28px;margin:14px 0 22px}
+@media(prefers-reduced-motion:no-preference){.aviso{animation:s .18s ease-out}@keyframes s{from{transform:translateY(12px);opacity:0}}}
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+'use strict';
+const VERSION='V0.01';
+const BASE='https://paikdysntzxjjymifvsq.supabase.co',CLAVE='sb_publishable_y4lo0aOLn8LCBvwrNf0VdQ_82Vt3IYr'; // clave pública, pensada para la web
+const ICO={hoy:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M9 14l2 2 4-4"/>',interesados:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/>',inmuebles:'<path d="M3 11l9-7 9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>',visitas:'<rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/>',mas:'<path d="M4 7h16M4 12h16M4 17h16"/>',propietarios:'<circle cx="8" cy="15" r="4.500"/><path d="M11.500 11.500L20 3M16 7l3 3"/>',dinero:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.800"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18-5-5.500-5-12.500 0-18"/>',ajustes:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',nuevo:'<path d="M12 5v14M5 12h14"/>',cerrar:'<path d="M6 6l12 12M18 6L6 18"/>',lapiz:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',tel:'<path d="M6 3h3l1.500 5-2 1.500a12 12 0 006 6l1.500-2 5 1.500v3c0 1.500-1 2-2 2C10.500 20 4 13.500 4 5c0-1 .5-2 2-2z"/>',copiar:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',pegar:'<rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6M9 15h4"/>',video:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',foto:'<path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.200"/>',borrar:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',salir:'<path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/>',corregir:'<path d="M4 20V4h16v12H9z"/><path d="M8 8h8M8 12h5"/>'};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]||''}</svg>`;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=q=>document.querySelector(q);
+const num=v=>{if(typeof v==='number')return isFinite(v)?v:null;if(v==null||v==='')return null;const n=parseFloat(String(v).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:null};
+const miles=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const eur=v=>{const n=num(v);return n==null?'':miles(n)+' €'};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const hoy=()=>iso(new Date());
+const mas=(n,desde)=>{const d=desde?new Date(desde+'T12:00'):new Date();d.setDate(d.getDate()+n);return iso(d)};
+const fecha=f=>/^\d{4}-\d{2}-\d{2}/.test(f||'')?`${f.slice(8,10)}/${f.slice(5,7)}/${f.slice(2,4)}`:'';
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const dia=f=>f===hoy()?'Hoy':f===mas(1)?'Mañana':DIAS[new Date(f+'T12:00').getDay()]+' '+fecha(f);
+const llano=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const mem={leer(k){try{return JSON.parse(localStorage.getItem('vivana_'+k))}catch(e){return null}},poner(k,v){try{localStorage.setItem('vivana_'+k,JSON.stringify(v))}catch(e){}},quitar(k){try{localStorage.removeItem('vivana_'+k)}catch(e){}}};
+
+/* ---------- Fichas: qué campos tiene cada cosa ---------- */
+const TIPOS=['Piso','Ático','Adosado','Pareado','Chalet','Villa','Terreno','Local','Otro'];
+const PLAZOS=['1 mes','1-3 meses','3-6 meses','6-12 meses','Más de 12'];
+const FINAN=['Sin hipoteca','Hipoteca lista','Informado','Por buscar'];
+const EXTRAS=['Terraza','Piscina','Jardín','Garaje','Ascensor','Aire','Amueblado','Vistas mar','Cerca playa'];
+const PAPELES=['Nota simple','Certificado energético','IBI','Comunidad','Encargo'];
+const SEC={
+ interesados:{n:'Interesados',uno:'interesado',est:['Nuevo','Contactado','Visita','Negociando','Cerrado','Descartado'],campos:[
+  ['nombre','Nombre','texto'],['telefono','Teléfono','tel'],['canal','Canal','una',['TikTok','WhatsApp','Idealista','Web','Conocido']],['origen','Origen','una',['Propio','Colaborador']],['inmueble','Casa vista','inm'],
+  ['zonas','Zonas','texto','Separadas por comas'],['presupuesto','Presupuesto','num'],['tipo','Tipo','una',TIPOS],['hab','Habitaciones mínimas','num'],['financiacion','Financiación','una',FINAN],['plazo','Plazo','una',PLAZOS],
+  ['proximo','Próximo contacto','fecha'],['avisos','Quiere avisos','una',['Sí','No']],['notas','Notas','area']]},
+ inmuebles:{n:'Inmuebles',uno:'inmueble',est:['Por grabar','Disponible','Reservada','Vendida','Retirada'],campos:[
+  ['codigo','Código','texto'],['tipo','Tipo','una',TIPOS],['zona','Zona','texto'],['precio','Precio','num'],['hab','Habitaciones','num'],['banos','Baños','num'],['m2','Metros','num'],['origen','Origen','una',['Propio','Colaborador']],
+  ['extras','Extras','varias',EXTRAS],['video','Vídeo TikTok','texto','Enlace del vídeo'],['publicada','En tu página','una',['Sí','No']],['direccion','Dirección','texto','Solo la ves tú'],['papeles','Papeles listos','varias',PAPELES],['notas','Notas','area']]},
+ visitas:{n:'Visitas',uno:'visita',est:['Pendiente','Hecha','Anulada'],campos:[
+  ['interesado','Interesado','int'],['inmueble','Casa','inm'],['cuando','Día y hora','hueco'],['resultado','Resultado','una',['Le gusta','Lo piensa','No encaja','Hace oferta']],['notas','Notas','area']]},
+ propietarios:{n:'Propietarios',uno:'propietario',est:['Nuevo','Contactado','Valorada','Captada','Descartado'],campos:[
+  ['nombre','Nombre','texto'],['telefono','Teléfono','tel'],['zona','Zona','texto'],['tipo','Tipo','una',TIPOS],['m2','Metros','num'],['hab','Habitaciones','num'],['importe','Quiere recibir','num'],['plazo','Plazo','una',PLAZOS],
+  ['anunciada','Anunciada','una',['No','Por su cuenta','Con agencia']],['exclusiva','Exclusiva','una',['Sí','No']],['proximo','Próximo contacto','fecha'],['notas','Notas','area']]},
+ dinero:{n:'Dinero',uno:'ingreso',est:['Pendiente','Cobrado'],campos:[
+  ['concepto','Concepto','texto'],['clase','Clase','una',['Comisión','Fijo']],['importe','Importe','num'],['fecha','Fecha','fecha'],['inmueble','Casa','inm'],['notas','Notas','area']]}
+};
+const AJ=[['agente','Tu nombre','texto','Así firmas los mensajes'],['whatsapp','Tu WhatsApp','tel','Se ve en tu página'],['colaborador','Colaborador','texto'],['fijo','Fijo mensual','num'],
+ ['tarde','Tardes','texto','17-20'],['finde','Fines de semana','texto','10-19'],['precios','Precio por metro','area','Una zona por línea: Centro = 2.500']];
+const cuantos=(v,u,m)=>num(v)?`${num(v)} ${num(v)===1?u:m}`:'';
+const color=s=>`--c:var(--${s})`;
+
+/* ---------- Datos ---------- */
+let modo='',regs=[],sesion=null;
+const E={sec:'hoy',filtro:{},busca:'',abierto:null,panel:null};
+const vivos=s=>regs.filter(r=>r.s===s&&!r.d.borrado);
+const por=id=>regs.find(r=>r.id===String(id||'')&&!r.d.borrado);
+const conf=()=>(vivos('ajustes')[0]||{d:{}}).d;
+const nombreCasa=h=>h?[h.d.codigo,h.d.tipo,h.d.zona].filter(Boolean).join(' · '):'';
+const nombreInt=i=>i?i.d.nombre||'Sin nombre':'';
+const origen=d=>d.origen==='Colaborador'?(conf().colaborador||'Colaborador'):'Propio';
+
+async function pedir(ruta,cuerpo,op={}){
+ const cab={apikey:CLAVE,'Content-Type':'application/json'};if(op.sesion&&sesion)cab.Authorization='Bearer '+sesion.access_token;
+ const r=await fetch(BASE+ruta,{method:'POST',headers:cab,body:JSON.stringify(cuerpo||{})});
+ const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+ if(!r.ok){const e=new Error((j&&(j.message||j.msg||j.error_description))||'Error '+r.status);e.estado=r.status;throw e}return j}
+const ponSesion=j=>{sesion={access_token:j.access_token,refresh_token:j.refresh_token,caduca:Date.now()+(j.expires_in-60)*1000};mem.poner('sesion',sesion)};
+let renovando=null;
+const renovar=()=>renovando||(renovando=pedir('/auth/v1/token?grant_type=refresh_token',{refresh_token:sesion.refresh_token}).then(ponSesion).finally(()=>renovando=null));
+async function rpc(fn,args){if(sesion&&Date.now()>sesion.caduca)await renovar();return pedir('/rest/v1/rpc/'+fn,args,{sesion:true})}
+async function guardar(s,id,d){
+ if(modo==='real'){const n=await rpc('vv_inmo_guardar',{p_seccion:s,p_id:id||null,p_datos:d});id=String(n)}
+ else if(!id)id='e'+Date.now()+Math.floor(Math.random()*999);
+ const r=regs.find(x=>x.id===id);if(r)r.d=d;else regs.push({id,s,d});
+ if(modo==='ejemplo')mem.poner('ejemplo',regs);return id}
+async function cambiar(id,parte,texto){
+ const r=regs.find(x=>x.id===id);if(!r)return;const antes=r.d;
+ try{await guardar(r.s,id,{...r.d,...parte});pintar();if(texto)avisar(texto,async()=>{await guardar(r.s,id,antes);pintar()})}catch(e){fallo(e)}}
+function fallo(e){avisar(e.estado===401||e.estado===403?'Vuelve a entrar en la app':e.estado?'No se ha guardado. Prueba otra vez':'Sin conexión. No se ha guardado')}
+let reloj;
+function avisar(t,deshacer){clearInterval(reloj);$('.aviso')?.remove();const a=document.createElement('div');a.className='aviso';a.setAttribute('role','status');let q=7;
+ a.innerHTML=`<span>${esc(t)}</span>${deshacer?`<button>Deshacer ${q}</button>`:''}`;document.body.append(a);
+ const b=a.querySelector('button');if(b)b.onclick=async()=>{clearInterval(reloj);a.remove();try{await deshacer()}catch(e){fallo(e)}};
+ reloj=setInterval(()=>{q--;if(b)b.textContent='Deshacer '+q;if(q<=(b?0:4)){clearInterval(reloj);a.remove()}},1000)}
+
+/* ---------- Reglas: encajes, huecos, textos, lectura de chats ---------- */
+function encaje(i,h){
+ if(h.d.estado!=='Disponible'&&h.d.estado!=='Por grabar')return null;
+ if(['Cerrado','Descartado'].includes(i.d.estado)||String(i.d.inmueble||'')===h.id)return null;
+ if(vivos('visitas').some(v=>v.d.interesado===i.id&&v.d.inmueble===h.id))return null;
+ const p=num(i.d.presupuesto),q=num(h.d.precio),z=llano(i.d.zonas).split(/[,;/]+/).map(x=>x.trim()).filter(Boolean),hz=llano(h.d.zona),m=num(i.d.hab),n=num(h.d.hab),por=[];let claves=0;
+ if(p&&q){if(q>p*1.05)return null;por.push(q<=p?'entra en precio':'algo por encima');claves++}
+ if(z.length&&hz){if(!z.some(x=>hz.includes(x)||x.includes(hz)))return null;por.push('su zona');claves++}
+ if(m&&n!=null){if(n<m)return null;por.push(n+' hab.')}
+ if(i.d.tipo&&h.d.tipo&&i.d.tipo!==h.d.tipo)return null;
+ return claves&&(claves>1||por.length>1)?por.join(', '):null}
+const encajesDe=i=>vivos('inmuebles').map(h=>({h,p:encaje(i,h)})).filter(x=>x.p);
+const encajesCasa=h=>vivos('interesados').map(i=>({i,p:encaje(i,h)})).filter(x=>x.p);
+const avisado=(i,h)=>(i.d.avisados||[]).includes(h.id);
+const franja=(t,x)=>{const m=/(\d{1,2})\D+(\d{1,2})/.exec(t||'')||/(\d{1,2})\D+(\d{1,2})/.exec(x);return[+m[1],+m[2]]};
+function huecos(salvo){const c=conf(),fin=[],a=new Date();
+ for(let k=0;k<10;k++){const f=mas(k),w=new Date(f+'T12:00').getDay(),[x,y]=w===0||w===6?franja(c.finde,'10-19'):franja(c.tarde,'17-20'),hs=[];
+  for(let h=x;h<y;h++){if(k===0&&h<=a.getHours())continue;const t=String(h).padStart(2,'0')+':00';if(!vivos('visitas').some(v=>v.id!==salvo&&v.d.estado==='Pendiente'&&v.d.fecha===f&&v.d.hora===t))hs.push(t)}
+  if(hs.length)fin.push([f,hs])}return fin}
+const firma=()=>conf().agente?`soy ${conf().agente}, de Vivana`:'te escribo de Vivana';
+const pila=d=>String(d.nombre||'').split(' ')[0];
+const resumen=h=>[(h.d.tipo||'Casa')+(h.d.zona?' en '+h.d.zona:''),cuantos(h.d.hab,'habitación','habitaciones'),num(h.d.m2)?miles(num(h.d.m2))+' m²':'',eur(h.d.precio)].filter(Boolean).join(', ');
+function respuesta(r,h){const d=r.d,l=[];
+ if(r.s==='propietarios'){l.push(`Hola${pila(d)?' '+pila(d):''}, ${firma()}.`);l.push(`Gracias por contarme lo de tu casa${d.zona?' en '+d.zona:''}.`);const v=valor(d);if(v&&d.estado!=='Nuevo')l.push(`Por la zona y los metros, una horquilla orientativa sería de ${eur(v[0])} a ${eur(v[1])}. Para afinar tendría que verla.`);const u=huecos().slice(0,2).map(x=>dia(x[0]).toLowerCase()+' a las '+x[1][0]);l.push(`¿Te viene bien que pase a verla${u.length?' '+u.join(' o '):''}?`);return l.join('\n')}
+ const visto=por(d.inmueble);
+ if(h){l.push(`Hola${pila(d)?' '+pila(d):''}, ${firma()}.`,`Ha entrado una casa que puede encajarte: ${resumen(h)}.`);if(okVideo(h.d.video))l.push('Vídeo: '+h.d.video);l.push('¿Te apetece verla?');return l.join('\n')}
+ if(d.estado==='Visita'){l.push(`Hola${pila(d)?' '+pila(d):''}, ¿qué te pareció la casa${visto?' de '+visto.d.zona:''}?`,'Si te gustó, te cuento los siguientes pasos. Si no, dime qué cambiarías y te busco otra.');return l.join('\n')}
+ if(d.estado==='Contactado'){l.push(`Hola${pila(d)?' '+pila(d):''}, ${firma()}.`,`¿Pudiste pensarlo${visto?' lo de la casa de '+visto.d.zona:''}? Si quieres, buscamos un hueco para verla.`);return l.join('\n')}
+ l.push(`Hola${pila(d)?' '+pila(d):''}, ${firma()}. Gracias por escribirme.`);
+ if(visto)l.push(visto.d.estado==='Disponible'?`La casa que preguntas: ${resumen(visto)}.`:'Esa casa ahora mismo no está disponible, pero puedo buscarte algo parecido.');
+ const f=[];if(!num(d.presupuesto))f.push('presupuesto');if(!d.zonas&&!visto)f.push('zona');if(!d.financiacion)f.push('si necesitas hipoteca');
+ if(f.length)l.push('Para ayudarte mejor, ¿me dices '+(f.length>1?f.slice(0,-1).join(', ')+' y '+f.at(-1):f[0])+'?');
+ if(visto&&visto.d.estado==='Disponible'){const u=huecos().slice(0,2).map(x=>dia(x[0]).toLowerCase()+' a las '+x[1][0]);if(u.length)l.push(`Para verla tengo hueco ${u.join(' o ')}.`)}
+ return l.join('\n')}
+const okVideo=v=>/^https:\/\/([a-z0-9-]+\.)*tiktok\.com\//i.test(v||'');
+function anuncio(h,t){const d=h.d,x=(d.extras||[]).map(e=>e.toLowerCase()),lista=x.length>1?x.slice(0,-1).join(', ')+' y '+x.at(-1):x[0]||'';
+ if(t==='Idealista')return[`${d.tipo||'Vivienda'} en ${d.zona||'…'}`,'',[cuantos(d.hab,'habitación','habitaciones'),cuantos(d.banos,'baño','baños'),num(d.m2)&&`${miles(num(d.m2))} m² construidos`].filter(Boolean).join(', ')+'.',lista&&`Cuenta con ${lista}.`,`Precio: ${eur(d.precio)||'a consultar'}.`,'','Visitas por las tardes y fines de semana. Escríbeme y te cuento todos los detalles.',d.codigo&&`Referencia ${d.codigo}`].filter(z=>z!==false&&z!==undefined&&z!=='undefined').join('\n');
+ if(t==='TikTok')return[`${d.tipo||'Casa'} en ${d.zona||'…'} por ${eur(d.precio)||'…'}`,[num(d.hab)&&d.hab+' hab.',cuantos(d.banos,'baño','baños'),num(d.m2)&&miles(num(d.m2))+' m²'].filter(Boolean).join(' · '),`Toda la información en el enlace de mi perfil${d.codigo?', código '+d.codigo:''}`,`#${llano(d.zona).replace(/\W/g,'')||'casas'} #casasenventa #inmobiliaria`].join('\n');
+ return['1. Arranque (3 segundos)',`«¿Qué te dan por ${eur(d.precio)||'este precio'} en ${d.zona||'esta zona'}?»`,'','2. Entrada',`Abre la puerta y di: «${d.tipo||'Casa'}${num(d.m2)?' de '+miles(num(d.m2))+' metros':''}».`,'','3. Recorrido',`Salón, cocina, ${cuantos(d.hab,'habitación','habitaciones')||'habitaciones'} y ${cuantos(d.banos,'baño','baños')||'baños'}. Un plano corto de cada uno.`,'','4. Lo mejor al final',lista?`Enseña ${lista}.`:'Enseña lo que más te guste de la casa.','','5. Cierre',`«Está en el enlace de mi perfil${d.codigo?', código '+d.codigo:''}.»`].join('\n')}
+function valor(d){const m=num(d.m2),z=llano(d.zona);if(!m||!z)return null;
+ for(const l of String(conf().precios||'').split('\n')){const[a,b]=l.split('=');if(b&&num(b)&&(z.includes(llano(a))||llano(a).includes(z))){const v=m*num(b);return[Math.round(v*.92/1e3)*1e3,Math.round(v*1.08/1e3)*1e3,num(b)]}}return null}
+function leerChat(t){const d={},p=llano(t);
+ const tel=/(?:\+?34[\s.-]?)?([6-9]\d{2}[\s.-]?\d{2,3}[\s.-]?\d{2,3}[\s.-]?\d{0,2})(?!\d)/.exec(t);if(tel&&tel[1].replace(/\D/g,'').length===9)d.telefono=tel[1].replace(/\D/g,'');
+ const sin=tel&&d.telefono?p.replace(llano(tel[0]),' '):p;
+ const e=/(\d{2,3})\s*(?:mil|k)\b/.exec(sin),g=/(\d{1,3}(?:\.\d{3})+|\d{5,7})/.exec(sin);if(e)d.presupuesto=+e[1]*1000;else if(g)d.presupuesto=num(g[1]);
+ const cifra={una:1,un:1,dos:2,tres:3,cuatro:4,cinco:5},h=/(\d|una|dos|tres|cuatro|cinco)\s*(?:hab|dorm|cuarto)/.exec(sin);if(h)d.hab=cifra[h[1]]||+h[1];
+ const zs=[...new Set(vivos('inmuebles').map(x=>x.d.zona).concat(vivos('interesados').flatMap(x=>String(x.d.zonas||'').split(','))).map(x=>String(x||'').trim()).filter(x=>x.length>2))].filter(z=>p.includes(llano(z)));if(zs.length)d.zonas=zs.join(', ');
+ const ti=TIPOS.find(x=>x!=='Otro'&&new RegExp('\\b'+llano(x)).test(p));if(ti)d.tipo=ti;
+ if(/(no|sin) (necesito |necesitamos )?hipoteca|al contado/.test(p))d.financiacion='Sin hipoteca';else if(/hipoteca (lista|concedida|aprobada|preconcedida)/.test(p))d.financiacion='Hipoteca lista';
+ const c=vivos('inmuebles').find(x=>x.d.codigo&&new RegExp('\\b'+llano(x.d.codigo).replace(/\W/g,'')+'\\b').test(p));if(c)d.inmueble=c.id;
+ const n=/(?:me llamo|soy|mi nombre es)\s+([A-ZÁÉÍÓÚÑ][\wáéíóúñ]+)/.exec(t);if(n)d.nombre=n[1];
+ d.notas=t.trim();return d}
+function pendientes(){const h=hoy(),a=['interesados','propietarios'].flatMap(vivos),nuevos=a.filter(r=>r.d.estado==='Nuevo'),fuera=['Nuevo','Cerrado','Descartado','Captada'];
+ return{nuevos,seguir:a.filter(r=>!fuera.includes(r.d.estado)&&r.d.proximo&&r.d.proximo<=h),
+  visitas:vivos('visitas').filter(v=>v.d.estado==='Pendiente'&&v.d.fecha<=mas(2)).sort((x,y)=>(x.d.fecha+x.d.hora).localeCompare(y.d.fecha+y.d.hora)),
+  encajes:vivos('interesados').filter(i=>i.d.avisos==='Sí').flatMap(i=>encajesDe(i).filter(x=>!avisado(i,x.h)).map(x=>({i,...x})))}}
+
+/* ---------- Pantallas ---------- */
+const foto=(h,g)=>h.d.portada&&/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(h.d.portada)?`<img src="${h.d.portada}" alt="">`:`<div class="sin">${ico('inmuebles')}</div>`;
+const fila=(n,v)=>v==null||v===''||v.length===0?'':`<div class="f"><span>${n}</span><div>${esc(v)}</div></div>`;
+const bot=(a,id,i,t,c='')=>`<button class="b ${c}" data-a="${a}" data-id="${esc(id)}">${ico(i)}${t}</button>`;
+function tarjeta(r,linea,der,det,img=''){const ab=E.abierto===r.id;return`<div class="t" style="${color(r.s)}" data-t="${esc(r.id)}"><button class="cab" data-a="abrir" data-id="${esc(r.id)}" aria-expanded="${ab}">${img}<div class="tx"><strong>${esc(linea[0])}</strong><span>${esc(linea[1])}</span></div><em>${esc(der||'')}</em></button>${ab?`<div class="det">${det()}</div>`:''}</div>`}
+const estados=r=>`<h2 style="margin-top:14px">Estado</h2><div class="ps">${SEC[r.s].est.map(x=>`<button class="p ${r.d.estado===x?'si':''}" data-a="estado" data-id="${esc(r.id)}" data-v="${x}">${x}</button>`).join('')}</div>`;
+const valorDe=(r,[k,,t])=>{const v=r.d[k];return t==='num'&&['presupuesto','precio','importe'].includes(k)?eur(v):t==='fecha'?fecha(v):t==='inm'?nombreCasa(por(v)):t==='int'?nombreInt(por(v)):k==='origen'?(v?origen(r.d):''):Array.isArray(v)?v.join(', '):v};
+const filas=(r,no=[])=>SEC[r.s].campos.filter(c=>!no.includes(c[0])&&c[2]!=='hueco').map(c=>fila(c[1],valorDe(r,c))).join('');
+const pieF=r=>bot('editar',r.id,'lapiz','Editar')+bot('borrar',r.id,'borrar','Borrar','mal');
+const TAR={
+ interesados:r=>tarjeta(r,[nombreInt(r),[r.d.canal,eur(r.d.presupuesto),r.d.zonas].filter(Boolean).join(' · ')||'Sin datos'],r.d.estado,()=>{const e=encajesDe(r);return`<div class="bs">${bot('responder',r.id,'msg','Responder')}${r.d.telefono?`<a class="b" href="tel:${esc(String(r.d.telefono).replace(/[^\d+]/g,''))}">${ico('tel')}Llamar</a>`:''}${bot('visita',r.id,'visitas','Visita')}</div>${estados(r)}${filas(r)}${fila('Entró',fecha(r.d.fecha))}${e.length?`<h2 style="${color('inmuebles')}">Le encaja<b>${e.length}</b></h2>${e.map(x=>`<div class="enc"><div>${esc(nombreCasa(x.h))}<small>${eur(x.h.d.precio)} · ${esc(x.p)}</small></div>${avisado(r,x.h)?'<small>Avisado</small>':`<button class="b" data-a="responder" data-id="${esc(r.id)}" data-h="${esc(x.h.id)}">Avisar</button>`}</div>`).join('')}`:''}<div class="bs">${pieF(r)}</div>`}),
+ inmuebles:r=>tarjeta(r,[eur(r.d.precio)+(r.d.zona?' · '+r.d.zona:'')||'Sin datos',[r.d.codigo,r.d.tipo,num(r.d.hab)&&r.d.hab+' hab.',num(r.d.m2)&&r.d.m2+' m²'].filter(Boolean).join(' · ')],r.d.estado,()=>{const e=encajesCasa(r),v=vivos('interesados').filter(i=>String(i.d.inmueble)===r.id).length,fal=PAPELES.filter(p=>!(r.d.papeles||[]).includes(p));return`<div class="fotos">${(r.d.fotos||[]).map((f,k)=>`<div><img data-foto="${esc(f)}" ${/^data:image/.test(f)?`src="${esc(f)}"`:''} alt="Foto ${k+1}"><button data-a="quitarfoto" data-id="${esc(r.id)}" data-v="${k}" aria-label="Quitar foto">${ico('cerrar')}</button></div>`).join('')}</div><div class="bs"><label class="b">${ico('foto')}Fotos<input type="file" accept="image/*" multiple hidden data-fotos="${esc(r.id)}"></label>${bot('textos',r.id,'copiar','Textos')}${okVideo(r.d.video)?`<a class="b" target="_blank" rel="noopener" href="${esc(r.d.video)}">${ico('video')}Vídeo</a>`:''}</div>${estados(r)}${filas(r,['video','papeles'])}${fila('Preguntaron',v?String(v):'')}${fila('Papeles',fal.length?'Falta: '+fal.join(', '):'Completos')}${e.length?`<h2 style="${color('interesados')}">Encaja con<b>${e.length}</b></h2>${e.map(x=>`<div class="enc"><div>${esc(nombreInt(x.i))}<small>${esc(x.p)}</small></div>${avisado(x.i,r)?'<small>Avisado</small>':`<button class="b" style="${color('interesados')}" data-a="responder" data-id="${esc(x.i.id)}" data-h="${esc(r.id)}">Avisar</button>`}</div>`).join('')}`:''}<div class="bs">${pieF(r)}</div>`},foto(r)),
+ visitas:r=>tarjeta(r,[`${dia(r.d.fecha)}, ${r.d.hora}`,[nombreInt(por(r.d.interesado)),nombreCasa(por(r.d.inmueble))].filter(Boolean).join(' · ')],r.d.estado==='Pendiente'&&r.d.fecha<hoy()?'Sin cerrar':r.d.estado,()=>{const i=por(r.d.interesado),h=por(r.d.inmueble);return`<div class="bs">${i&&i.d.telefono?`<a class="b" href="tel:${esc(String(i.d.telefono).replace(/[^\d+]/g,''))}">${ico('tel')}Llamar</a>`:''}${h&&h.d.direccion?`<a class="b" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.d.direccion)}">${ico('web')}Mapa</a>`:''}</div>${estados(r)}${r.d.estado!=='Anulada'?`<h2>Resultado</h2><div class="ps">${SEC.visitas.campos[3][3].map(x=>`<button class="p ${r.d.resultado===x?'si':''}" data-a="resultado" data-id="${esc(r.id)}" data-v="${x}">${x}</button>`).join('')}</div>`:''}${filas(r,['resultado'])}${fila('Dirección',h&&h.d.direccion)}<div class="bs">${pieF(r)}</div>`}),
+ propietarios:r=>tarjeta(r,[nombreInt(r),[r.d.tipo,r.d.zona,eur(r.d.importe)].filter(Boolean).join(' · ')||'Sin datos'],r.d.estado,()=>{const v=valor(r.d);return`<div class="bs">${bot('responder',r.id,'msg','Responder')}${r.d.telefono?`<a class="b" href="tel:${esc(String(r.d.telefono).replace(/[^\d+]/g,''))}">${ico('tel')}Llamar</a>`:''}${bot('captar',r.id,'inmuebles','Crear casa')}</div>${estados(r)}${fila('Orientativo',v?`${eur(v[0])} a ${eur(v[1])}\nA ${eur(v[2])} el metro, según tus ajustes`:'Falta zona, metros o precio por metro')}${filas(r)}${fila('Entró',fecha(r.d.fecha))}<div class="bs">${pieF(r)}</div>`}),
+ dinero:r=>tarjeta(r,[r.d.concepto||r.d.clase||'Ingreso',[r.d.clase,fecha(r.d.fecha)].filter(Boolean).join(' · ')],eur(r.d.importe),()=>`${estados(r)}${filas(r)}<div class="bs">${pieF(r)}</div>`)
+};
+const grupo=(s,t,l,h)=>l.length?`<h2 style="${color(s)}">${ico(s)}${t}<b>${l.length}</b></h2>${l.map(h).join('')}`:'';
+function pHoy(){const p=pendientes();return[grupo('interesados','Por contestar',p.nuevos,r=>TAR[r.s](r)),grupo('visitas','Visitas',p.visitas,TAR.visitas),grupo('interesados','Seguimiento',p.seguir,r=>TAR[r.s](r)),
+ p.encajes.length?`<h2 style="${color('inmuebles')}">${ico('inmuebles')}Encajes<b>${p.encajes.length}</b></h2>${p.encajes.map(x=>`<div class="t" style="${color('inmuebles')};padding:4px 12px"><div class="enc" style="border:0"><div><strong>${esc(nombreInt(x.i))}</strong><small>${esc(nombreCasa(x.h))}</small></div><button class="b" data-a="responder" data-id="${esc(x.i.id)}" data-h="${esc(x.h.id)}">Avisar</button></div></div>`).join('')}`:''].join('')||'<div class="vacio" style="margin-top:14px">Todo al día. Lo nuevo aparecerá aquí.</div>'}
+function pLista(s){const f=E.filtro[s]||'',b=llano(E.busca);let l=vivos(s).filter(r=>(!f||r.d.estado===f||(f==='Colaborador'&&r.d.origen==='Colaborador'))&&(!b||llano(JSON.stringify({...r.d,fotos:0,portada:0})).includes(b)));
+ if(s==='visitas')l.sort((x,y)=>(x.d.estado==='Pendiente'?0:1)-(y.d.estado==='Pendiente'?0:1)||(x.d.fecha+x.d.hora).localeCompare(y.d.fecha+y.d.hora));else if(s==='dinero')l.sort((x,y)=>String(y.d.fecha).localeCompare(String(x.d.fecha)));else l.reverse();
+ const us=SEC[s].est.filter(e=>vivos(s).some(r=>r.d.estado===e));if(vivos(s).some(r=>r.d.origen==='Colaborador'))us.push('Colaborador');
+ return`${s==='interesados'||s==='inmuebles'?`<input class="busca" type="search" id="busca" placeholder="Buscar" aria-label="Buscar" value="${esc(E.busca)}">`:''}${s==='dinero'?pBalance():''}
+ <div class="bs" style="margin:0 0 12px;${color(s)}">${bot('nuevo',s,'nuevo','Añadir')}${s==='interesados'?bot('pegar','','pegar','Pegar chat'):''}${s==='dinero'&&num(conf().fijo)?bot('fijo','','dinero','Fijo del mes'):''}</div>
+ ${us.length>1?`<div class="ps" style="${color(s)}">${us.map(e=>`<button class="p ${f===e?'si':''}" data-a="filtro" data-v="${e}">${e==='Colaborador'?esc(conf().colaborador||e):e}</button>`).join('')}</div>`:''}
+ <div id="lista">${l.map(TAR[s]).join('')||`<div class="vacio">${b||f?'Nada con ese filtro.':'Todavía no hay nada. Pulsa Añadir para empezar.'}</div>`}</div>`}
+function pBalance(){const l=vivos('dinero'),mm=[];for(let k=5;k>=0;k--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);mm.push(iso(d).slice(0,7))}
+ const s=(m,c)=>l.filter(r=>r.d.estado==='Cobrado'&&String(r.d.fecha).slice(0,7)===m&&(!c||r.d.clase===c)).reduce((a,r)=>a+(num(r.d.importe)||0),0),mx=Math.max(1,...mm.map(m=>s(m))),pen=l.filter(r=>r.d.estado==='Pendiente').reduce((a,r)=>a+(num(r.d.importe)||0),0);
+ const N=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ return`<div class="cifras" style="${color('dinero')}"><div class="t"><span>Este mes</span><b style="color:var(--bien)">${miles(s(mm[5]))} €</b></div><div class="t"><span>Pendiente</span><b>${miles(pen)} €</b></div></div>
+ <div class="t" style="padding:10px;margin-top:9px"><svg viewBox="0 0 340 178" width="100%" role="img" aria-label="Cobrado por mes">${mm.map((m,k)=>{const a=s(m,'Fijo'),t=s(m),x=8+k*55,hF=a/mx*120,hC=(t-a)/mx*120;return`<rect x="${x}" y="${145-hF}" width="46" height="${hF}" fill="#8CC9A0"/><rect x="${x}" y="${145-hF-hC}" width="46" height="${hC}" fill="#1C7C3C"/><text x="${x+23}" y="${138-hF-hC}" text-anchor="middle" font-size="12" font-weight="600" fill="#10262F">${t?miles(t):''}</text><text x="${x+23}" y="162" text-anchor="middle" font-size="13" fill="#5A6F78">${N[+m.slice(5)-1]}</text>`}).join('')}</svg><div style="display:flex;gap:16px;font-size:14px;color:var(--suave)"><span><svg width="11" height="11"><rect width="11" height="11" fill="#8CC9A0"/></svg> Fijo</span><span><svg width="11" height="11"><rect width="11" height="11" fill="#1C7C3C"/></svg> Comisiones</span></div></div><div style="height:12px"></div>`}
+function pAjustes(){const c=conf();return`<div class="t" style="padding:4px 12px 12px;${color('ajustes')}">${AJ.map(a=>fila(a[1],a[2]==='num'?eur(c[a[0]]):c[a[0]])).join('')||'<p>Pon tu nombre, tu horario y el precio por metro de tus zonas.</p>'}<div class="bs">${bot('ajustar','','lapiz','Editar')}</div></div>
+ ${modo==='ejemplo'?`<div class="bs">${bot('reponer','','hoy','Reponer ejemplos')}</div>`:`<div class="bs">${bot('salir','','salir','Salir','mal')}</div>`}<p style="color:var(--suave);font-size:14px">${VERSION}</p>`}
+function pintar(){
+ if(!modo)return;const p=pendientes(),n=p.nuevos.length+p.seguir.length+p.visitas.length+p.encajes.length,s=E.sec,tit={hoy:'Hoy',ajustes:'Ajustes'}[s]||SEC[s].n,y=scrollY;
+ const nb=(k,t,c)=>`<button data-a="ir" data-id="${k}" class="${s===k||(k==='mas'&&!['hoy','interesados','inmuebles','visitas'].includes(s))?'si':''}" style="--c:var(--${k==='hoy'||k==='mas'?'marca':k})">${ico(k)}${t}${c?`<i>${c}</i>`:''}</button>`;
+ $('#raiz').innerHTML=`<div id="app"><header><h1>${tit}</h1>${modo==='ejemplo'?'<span class="ejemplo">Datos de ejemplo</span>':''}<button data-a="corregir" aria-label="Apuntar una corrección">${ico('corregir')}</button></header><main>${s==='hoy'?pHoy():s==='ajustes'?pAjustes():pLista(s)}</main></div><nav aria-label="Menú"><div>${nb('hoy','Hoy',n)}${nb('interesados','Interesados')}${nb('inmuebles','Inmuebles')}${nb('visitas','Visitas')}${nb('mas','Más')}</div></nav>`;
+ scrollTo(0,y);verFotos();mem.poner('sitio_'+modo,{sec:s,filtro:E.filtro})}
+
+/* ---------- Ventanas ---------- */
+let M=null;
+const ESTRECHO=()=>{document.body.style.overflow=M||E.panel?'hidden':''};
+function cerrar(){$('.modal')?.remove();$('.capa')?.remove();$('#pie')?.remove();M=null;E.panel=null;ESTRECHO()}
+function abrirModal(tit,c,cuerpo,pie){$('.modal')?.remove();$('.capa')?.remove();const m=document.createElement('div');m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',tit);m.style.cssText=color(c);
+ m.innerHTML=`<div class="in"><header><h1>${esc(tit)}</h1><button data-a="cerrar" aria-label="Cerrar">${ico('cerrar')}</button></header>${cuerpo}</div>${pie?`<div class="pie" style="${color(c)}">${pie}</div>`:''}`;document.body.append(m);M=M||{};ESTRECHO();m.querySelector('[data-a=cerrar]').focus({preventScroll:true})}
+function campo([k,n,t,o],v){const id='c_'+k;
+ if(t==='una'||t==='varias'){const l=Array.isArray(v)?v:[v];return`<div class="c"><span>${n}</span><div class="ps" data-k="${k}" data-tipo="${t}" style="margin:0">${o.map(x=>`<button type="button" class="p ${l.includes(x)?'si':''}" aria-pressed="${l.includes(x)}" data-a="pastilla" data-v="${esc(x)}">${esc(k==='origen'&&x==='Colaborador'?conf().colaborador||x:x)}</button>`).join('')}</div></div>`}
+ if(t==='inm'||t==='int'){const l=vivos(t==='inm'?'inmuebles':'interesados');return`<label class="c"><span>${n}</span><select data-k="${k}"><option value="">Sin elegir</option>${l.map(r=>`<option value="${esc(r.id)}" ${String(v)===r.id?'selected':''}>${esc(t==='inm'?nombreCasa(r)+' · '+eur(r.d.precio):nombreInt(r))}</option>`).join('')}</select></label>`}
+ if(t==='hueco'){const hs=huecos(M.id),f=v&&v.fecha,h=v&&v.hora;if(f&&!hs.some(x=>x[0]===f))hs.unshift([f,[h]]);return`<div class="c"><span>${n}</span>${hs.map(x=>`<div style="font-size:14px;color:var(--suave);margin:8px 0 5px">${dia(x[0])}</div><div class="ps" style="margin:0">${(x[0]===f&&!x[1].includes(h)?[h,...x[1]]:x[1]).map(z=>`<button type="button" class="p ${x[0]===f&&z===h?'si':''}" data-a="hueco" data-f="${x[0]}" data-v="${z}">${z}</button>`).join('')}</div>`).join('')}</div>`}
+ if(t==='area')return`<label class="c"><span>${n}</span><textarea data-k="${k}" id="${id}" placeholder="${esc(o||'')}">${esc(v)}</textarea></label>`;
+ return`<label class="c"><span>${n}</span><input data-k="${k}" id="${id}" type="${t==='fecha'?'date':t==='tel'?'tel':'text'}" ${t==='num'?'inputmode="decimal"':''} autocomplete="off" placeholder="${esc(o||'')}" value="${esc(t==='num'&&num(v)!=null?(num(v)>=1000?miles(num(v)):num(v)):v)}"></label>`}
+function editar(s,id,ini){const r=id&&por(id),d=r?r.d:ini||{};M={s,id,d:{...d}};
+ abrirModal((id?'Editar ':'Añadir ')+SEC[s].uno,s,SEC[s].campos.map(c=>campo(c,c[2]==='hueco'?d:d[c[0]])).join('')+'<p class="err" id="err" role="alert"></p>',`<button class="b ancho" data-a="guardar">${ico('ok')}Guardar</button>`)}
+function recoger(m,campos){const d={...M.d};m.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,c=campos.find(x=>x[0]===k);
+ if(e.dataset.tipo){const v=[...e.querySelectorAll('.si')].map(x=>x.dataset.v);d[k]=e.dataset.tipo==='una'?v[0]||'':v}
+ else d[k]=c[2]==='num'?(num(e.value)??''):e.value.trim()});return d}
+const MINIMO={interesados:d=>d.nombre||d.telefono||d.notas?'':'Pon al menos un nombre, un teléfono o una nota.',inmuebles:d=>d.zona||d.codigo?'':'Pon al menos la zona o el código.',visitas:d=>!d.interesado&&!d.inmueble?'Elige a la persona o la casa.':d.fecha&&d.hora?'':'Elige el día y la hora.',propietarios:d=>d.nombre||d.telefono?'':'Pon al menos un nombre o un teléfono.',dinero:d=>num(d.importe)!=null?'':'Pon el importe.'};
+function codigoNuevo(){const n=vivos('inmuebles').map(h=>+(/^V(\d+)$/i.exec(h.d.codigo||'')||[0,0])[1]);return'V'+(Math.max(0,...n)+1)}
+function mensaje(r,h){M={r,h};const t=respuesta(r,h),tel=String(r.d.telefono||'').replace(/\D/g,'');
+ abrirModal(h?'Avisar':'Responder',r.s,`<label class="c"><span>Para ${esc(nombreInt(r))}</span><textarea id="msg" style="min-height:250px">${esc(t)}</textarea></label>${h&&r.d.avisos!=='Sí'?'<p class="err">No consta su permiso para recibir avisos.</p>':''}<div class="bs">${tel.length>=9?`<a class="b bien" data-a="whatsapp" target="_blank" rel="noopener" href="https://wa.me/">${ico('msg')}WhatsApp</a>`:''}${bot('copiarmsg','','copiar','Copiar')}</div><p style="color:var(--suave);font-size:15px">Nada se envía solo. Cuando lo hayas mandado, márcalo.</p>`,`<button class="b ancho" data-a="contestado">${ico('ok')}Ya contestado</button>`)}
+async function copiar(t){try{await navigator.clipboard.writeText(t);avisar('Copiado')}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';(M?$('.modal'):document.body).append(a);a.select();const ok=document.execCommand('copy');a.remove();avisar(ok?'Copiado':'Mantén pulsado el texto para copiarlo')}}
+
+/* ---------- Fotos ---------- */
+const encoger=(f,lado,q)=>new Promise((ok,mal)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const k=Math.min(1,lado/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,i.width*k);c.height=Math.max(1,i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};i.onerror=()=>{URL.revokeObjectURL(u);mal(new Error('foto'))};i.src=u}).then(c=>({url:c.toDataURL('image/jpeg',q),blob:()=>new Promise(r=>c.toBlob(r,'image/jpeg',q))}));
+async function almacen(m,ruta,cuerpo){if(Date.now()>sesion.caduca)await renovar();const r=await fetch(BASE+'/storage/v1/object/'+(m==='GET'?'authenticated/':'')+'archivos/'+ruta,{method:m,headers:{apikey:CLAVE,Authorization:'Bearer '+sesion.access_token,...(cuerpo?{'Content-Type':'image/jpeg'}:{})},body:cuerpo});if(!r.ok){const e=new Error('archivo');e.estado=r.status;throw e}return r}
+const cache={};
+function verFotos(){document.querySelectorAll('img[data-foto]:not([src])').forEach(async i=>{const f=i.dataset.foto;if(!/^inmuebles\/[\w./-]+$/.test(f))return;try{cache[f]=cache[f]||URL.createObjectURL(await(await almacen('GET',f)).blob());i.src=cache[f]}catch(e){}})}
+async function subirFotos(id,fs){const r=por(id);if(!r||!fs.length)return;avisar('Subiendo fotos');const nuevas=[];let portada=r.d.portada;
+ try{for(const f of fs){if(!portada)portada=(await encoger(f,560,.7)).url;const g=await encoger(f,modo==='real'?1600:560,.78);if(modo==='real'){const n=`inmuebles/${id}/${Date.now()}-${nuevas.length}.jpg`;await almacen('POST',n,await g.blob());nuevas.push(n)}else nuevas.push(g.url)}}catch(e){avisar(e.message==='foto'?'Esa foto no se puede leer':'No se han subido todas las fotos')}
+ if(nuevas.length)await cambiar(id,{portada,fotos:[...(por(id).d.fotos||[]),...nuevas]},'Fotos añadidas')}
+
+/* ---------- Acciones ---------- */
+const A={
+ ir(id){if(id==='mas'){E.panel=1;const c=document.createElement('div');c.className='capa';c.innerHTML=`<div role="dialog" aria-label="Más">${['propietarios','dinero'].map(s=>`<button class="op" style="${color(s)}" data-a="ir" data-id="${s}">${ico(s)}${SEC[s].n}<b>${vivos(s).length||''}</b></button>`).join('')}<button class="op" style="--c:var(--inmuebles)" data-a="pagina">${ico('web')}Tu página</button><button class="op" style="${color('ajustes')}" data-a="ir" data-id="ajustes">${ico('ajustes')}Ajustes</button></div>`;document.body.append(c);ESTRECHO();return}cerrar();E.sec=id;E.abierto=null;E.busca='';pintar();scrollTo(0,0)},
+ abrir(id){E.abierto=E.abierto===id?null:id;pintar()},
+ filtro(_,b){E.filtro[E.sec]=E.filtro[E.sec]===b.dataset.v?'':b.dataset.v;pintar()},
+ estado(id,b){const r=por(id),v=b.dataset.v;cambiar(id,{estado:v,...(r.s==='dinero'&&v==='Cobrado'?{fecha:hoy()}:{})},'Estado: '+v)},
+ async resultado(id,b){const r=por(id);await cambiar(id,{resultado:b.dataset.v,estado:'Hecha'},'Resultado: '+b.dataset.v);const i=por(r.d.interesado);if(i&&!['Cerrado','Descartado'].includes(i.d.estado)){try{await guardar('interesados',i.id,{...i.d,estado:b.dataset.v==='Hace oferta'?'Negociando':'Visita',proximo:mas(1)});pintar()}catch(e){fallo(e)}}},
+ nuevo(s){editar(s,null,{inmuebles:{estado:'Por grabar',codigo:codigoNuevo(),origen:'Propio',publicada:'No'},interesados:{estado:'Nuevo',origen:'Propio',fecha:hoy()},propietarios:{estado:'Nuevo',fecha:hoy()},visitas:{estado:'Pendiente'},dinero:{estado:'Pendiente',clase:'Comisión',fecha:hoy()}}[s])},
+ editar(id){editar(por(id).s,id)},
+ visita(id){const r=por(id);editar('visitas',null,{estado:'Pendiente',interesado:id,inmueble:r.d.inmueble||''})},
+ captar(id){const d=por(id).d;editar('inmuebles',null,{estado:'Por grabar',codigo:codigoNuevo(),origen:'Propio',publicada:'No',tipo:d.tipo,zona:d.zona,m2:d.m2,hab:d.hab,notas:'Propietario: '+(d.nombre||'')+' '+(d.telefono||'')});M.propietario=id},
+ pastilla(_,b){const g=b.parentElement,era=b.classList.contains('si');if(g.dataset.tipo==='una')g.querySelectorAll('.si').forEach(x=>{x.classList.remove('si');x.setAttribute('aria-pressed',false)});b.classList.toggle('si',!era);b.setAttribute('aria-pressed',!era);if(g.dataset.k==='modo')modoPub(b.dataset.v)},
+ hueco(_,b){$('.modal').querySelectorAll('[data-a=hueco].si').forEach(x=>x.classList.remove('si'));b.classList.add('si');M.d.fecha=b.dataset.f;M.d.hora=b.dataset.v},
+ async guardar(_,b){const{s,id}=M,prop=M.propietario,d=recoger($('.modal'),SEC[s].campos),mal=MINIMO[s](d);if(mal){$('#err').textContent=mal;$('#err').scrollIntoView({block:'center'});return}
+  if(s==='inmuebles'&&d.video&&!okVideo(d.video)){$('#err').textContent='El vídeo tiene que ser un enlace de tiktok.com que empiece por https.';return}
+  b.disabled=true;try{const n=await guardar(s,id,d);if(s==='visitas'&&!id&&d.interesado){const i=por(d.interesado);if(i&&['Nuevo','Contactado'].includes(i.d.estado))await guardar('interesados',i.id,{...i.d,estado:'Visita',proximo:mas(1,d.fecha)})}if(prop&&por(prop))await guardar('propietarios',prop,{...por(prop).d,estado:'Captada'});
+  cerrar();if(!id){E.sec=s;E.filtro[s]='';E.busca=''}E.abierto=n;pintar();$(`[data-t="${CSS.escape(n)}"]`)?.scrollIntoView({block:'nearest'});avisar('Guardado')}catch(e){b.disabled=false;$('#err').textContent='No se ha guardado. Tus datos siguen aquí: prueba otra vez.';$('#err').scrollIntoView({block:'center'})}},
+ borrar(id){cambiar(id,{borrado:hoy()},'Borrado')},
+ responder(id,b){mensaje(por(id),b.dataset.h&&por(b.dataset.h))},
+ whatsapp(_,b){let t=String(M.r.d.telefono).replace(/[^\d+]/g,'').replace(/^(\+|00)/,'');if(t.length===9)t='34'+t;b.href=`https://wa.me/${modo==='ejemplo'?'':t}?text=${encodeURIComponent($('#msg').value)}`},
+ copiarmsg(){copiar($('#msg').value)},
+ contestado(){const{r,h}=M;cerrar();cambiar(r.id,h?{avisados:[...(r.d.avisados||[]),h.id]}:{estado:r.d.estado==='Nuevo'?'Contactado':r.d.estado,proximo:mas(3)},h?'Avisado':'Contestado. Te lo recuerdo el '+fecha(mas(3)))},
+ pegar(){M={};abrirModal('Pegar chat','interesados','<label class="c"><span>Mensaje o comentario</span><textarea id="chat" style="min-height:220px" placeholder="Pega aquí lo que te han escrito en TikTok o WhatsApp"></textarea></label><div class="c"><span>Canal</span><div class="ps" data-k="canal" data-tipo="una"><button class="p si" data-a="pastilla" data-v="TikTok">TikTok</button><button class="p" data-a="pastilla" data-v="WhatsApp">WhatsApp</button><button class="p" data-a="pastilla" data-v="Idealista">Idealista</button></div></div>',`<button class="b ancho" data-a="leer">${ico('ok')}Crear ficha</button>`)},
+ leer(){const t=$('#chat').value;if(!t.trim()){$('#chat').focus();return}const canal=$('.modal [data-k=canal] .si')?.dataset.v||'';M=null;editar('interesados',null,{estado:'Nuevo',origen:'Propio',fecha:hoy(),canal,...leerChat(t)})},
+ textos(id){const h=por(id);M={};abrirModal('Textos','inmuebles',['Idealista','TikTok','Guion'].map(t=>`<label class="c"><span>${t}</span><textarea id="tx_${t}" style="min-height:${t==='Guion'?330:190}px">${esc(anuncio(h,t))}</textarea></label><div class="bs" style="margin:-6px 0 20px"><button class="b" data-a="copiartx" data-id="${t}">${ico('copiar')}Copiar</button></div>`).join(''))},
+ copiartx(t){copiar($('#tx_'+t).value)},
+ quitarfoto(id,b){const h=por(id),f=[...h.d.fotos];f.splice(+b.dataset.v,1);cambiar(id,{fotos:f,...(f.length?{}:{portada:''})},'Foto quitada')},
+ async fijo(){const m=hoy().slice(0,7);if(vivos('dinero').some(r=>r.d.clase==='Fijo'&&String(r.d.fecha).startsWith(m))){avisar('El fijo de este mes ya está');return}try{const id=await guardar('dinero',null,{concepto:'Fijo mensual',clase:'Fijo',importe:num(conf().fijo),fecha:hoy(),estado:'Pendiente'});pintar();avisar('Fijo añadido',async()=>{await guardar('dinero',id,{...por(id).d,borrado:hoy()});pintar()})}catch(e){fallo(e)}},
+ ajustar(){M={d:{...conf()}};abrirModal('Ajustes','ajustes',AJ.map(c=>campo(c,M.d[c[0]])).join('')+'<p class="err" id="err" role="alert"></p>',`<button class="b ancho" data-a="guardaraj">${ico('ok')}Guardar</button>`)},
+ async guardaraj(_,b){b.disabled=true;try{const a=vivos('ajustes')[0];await guardar('ajustes',a&&a.id,recoger($('.modal'),AJ));cerrar();pintar();avisar('Guardado')}catch(e){b.disabled=false;$('#err').textContent='No se ha guardado. Prueba otra vez.'}},
+ corregir(){const s=E.sec;M={};abrirModal('Corregir','ajustes',`<label class="c"><span>Qué cambiarías en ${esc(s==='hoy'?'Hoy':s==='ajustes'?'Ajustes':SEC[s].n)}</span><textarea id="corr" style="min-height:200px"></textarea></label>`,`<button class="b ancho" data-a="mandarcorr">${ico(modo==='real'?'ok':'copiar')}${modo==='real'?'Guardar':'Copiar'}</button>`)},
+ async mandarcorr(){const t=$('#corr').value.trim();if(!t)return;if(modo==='real'){try{await guardar('correcciones',null,{texto:t,pantalla:E.sec,version:VERSION,fecha:hoy(),estado:'Pendiente'});cerrar();avisar('Corrección guardada')}catch(e){fallo(e)}}else{await copiar(`${VERSION} · ${E.sec}: ${t}`);cerrar();avisar('Copiado. Pégalo en el chat con Claude')}},
+ reponer(){const antes=regs;regs=ejemplos();mem.poner('ejemplo',regs);E.sec='hoy';E.abierto=null;pintar();avisar('Ejemplos repuestos',()=>{regs=antes;mem.poner('ejemplo',regs);pintar()})},
+ pagina(){cerrar();M={};abrirModal('Tu página','inmuebles','<div id="pub"></div>');pintarPub($('#pub'),datosPub(),true)},
+ cerrar(){cerrar()},
+ salir(){mem.quitar('sesion');sesion=null;modo='';regs=[];cerrar();pintarEntrar()},
+ ejemplo(){iniciarEjemplo()},
+ elegir(id){PUB.casa=PUB.casa===id?'':id;$('#pub-casas').innerHTML=casasPub();$('#pub-form')?.scrollIntoView({block:'start',behavior:'smooth'})},
+ enviarpub(_,b){enviarPub(b)},
+ otra(){PUB.hecho=false;PUB.casa='';pintarPub(PUB.donde,PUB.datos,PUB.prueba)}
+};
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('capa'))return cerrar();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){if(E.panel&&b.dataset.a!=='ir')cerrar();f(b.dataset.id,b)}});
+document.addEventListener('input',e=>{if(e.target.id==='busca'){E.busca=e.target.value;const p=e.target.selectionStart;pintar();const b=$('#busca');b.focus();b.setSelectionRange(p,p)}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.fotos)subirFotos(e.target.dataset.fotos,[...e.target.files])});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(M||E.panel))cerrar()});
+
+/* ---------- Página pública ---------- */
+let PUB={};
+const datosPub=()=>({activo:true,prueba:true,whatsapp:conf().whatsapp,aviso:'Aquí irá tu aviso de privacidad.',casas:vivos('inmuebles').filter(h=>h.d.publicada==='Sí'&&h.d.estado==='Disponible').reverse()});
+const casasPub=()=>PUB.datos.casas.map(h=>`<div class="casa ${PUB.casa===h.id?'si':''}">${foto(h)}<div class="info"><strong>${eur(h.d.precio)}</strong><p>${esc([h.d.tipo,h.d.zona].filter(Boolean).join(' en '))}</p><p>${esc([num(h.d.hab)&&h.d.hab+' hab.',cuantos(h.d.banos,'baño','baños'),num(h.d.m2)&&h.d.m2+' m²',h.d.codigo&&'Código '+h.d.codigo].filter(Boolean).join(' · '))}</p><div class="bs"><button class="b" style="${color('inmuebles')}" data-a="elegir" data-id="${esc(h.id)}">${PUB.casa===h.id?ico('ok')+'Elegida':'Me interesa'}</button>${okVideo(h.d.video)?`<a class="b" style="${color('inmuebles')}" target="_blank" rel="noopener" href="${esc(h.d.video)}">${ico('video')}Vídeo</a>`:''}</div></div></div>`).join('');
+const PC=[['zonas','¿Dónde buscas?','texto'],['presupuesto','Presupuesto máximo','num'],['tipo','Tipo','una',TIPOS],['hab','Habitaciones mínimas','num'],['financiacion','¿Cómo lo pagarías?','una',FINAN],['plazo','¿Para cuándo?','una',PLAZOS],['notas','Algo más','area']];
+const PV=[['zona','¿Dónde está?','texto'],['tipo','Tipo','una',TIPOS],['m2','Metros construidos','num'],['hab','Habitaciones','num'],['importe','¿Cuánto quieres recibir?','num'],['plazo','¿Para cuándo?','una',PLAZOS],['anunciada','¿Está anunciada?','una',['No','Por su cuenta','Con agencia']],['exclusiva','¿Venta en exclusiva?','una',['Sí','No']],['notas','Algo más','area']];
+function modoPub(v){PUB.modo=v==='Vender'?'vender':'comprar';$('#pub-mas').innerHTML=(PUB.modo==='vender'?PV:PC).map(c=>campo(c,'')).join('');$('#pub-casas').hidden=PUB.modo==='vender'}
+function pintarPub(el,datos,prueba){PUB={donde:el,datos,prueba,modo:'comprar',casa:PUB.casa||''};
+ const cab=`<div class="top"><div class="marca">${ico('inmuebles')}Vivana</div>`;
+ if(!datos.activo){el.innerHTML=`<div class="pub">${cab}<h1>Estamos preparando esta página</h1><p>Muy pronto podrás ver aquí las casas.</p></div></div>`;return}
+ el.innerHTML=`<div class="pub">${cab}<h1>¿Qué casa has visto?</h1><p style="margin:0;color:var(--suave)">Elígela y te escribo con todos los detalles.</p></div>
+ <div class="c"><div class="ps" data-k="modo" data-tipo="una" style="margin:0"><button class="p si" data-a="pastilla" data-v="Comprar">Quiero comprar</button><button class="p" data-a="pastilla" data-v="Vender">Quiero vender</button></div></div>
+ <div id="pub-casas">${casasPub()}</div>
+ <div id="pub-form" style="scroll-margin-top:16px"><label class="c"><span>Tu nombre</span><input data-k="nombre" autocomplete="name"></label><label class="c"><span>Tu teléfono</span><input data-k="telefono" type="tel" autocomplete="tel"></label><input data-k="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+ <div id="pub-mas"></div>
+ <label class="ck"><input type="checkbox" id="pub-acepta"><span>He leído el aviso de privacidad</span></label><details style="font-size:14px;color:var(--suave);margin-bottom:8px"><summary>Aviso de privacidad</summary><p style="white-space:pre-line">${esc(datos.aviso)}</p></details>
+ <label class="ck"><input type="checkbox" id="pub-avisos"><span>Quiero que me avises de casas parecidas</span></label>
+ <p class="err" id="pub-err" role="alert"></p><button class="b ancho" data-a="enviarpub">Enviar</button></div></div>`;modoPub('Comprar')}
+async function enviarPub(b){const el=PUB.donde,p={modo:PUB.modo,inmueble:PUB.modo==='comprar'?PUB.casa:'',acepta:$('#pub-acepta').checked?'Sí':'No',avisos:$('#pub-avisos').checked?'Sí':'No'},er=t=>{$('#pub-err').textContent=t;$('#pub-err').scrollIntoView({block:'center'})};
+ el.querySelectorAll('#pub-form [data-k]').forEach(e=>{p[e.dataset.k]=e.dataset.tipo?(e.querySelector('.si')?.dataset.v||''):e.value.trim()});
+ ['presupuesto','importe','hab','m2'].forEach(k=>{if(p[k])p[k]=String(num(p[k])??'')});
+ if(!p.nombre)return er('Falta tu nombre.');if(p.telefono.replace(/\D/g,'').length<9)return er('Revisa el teléfono: faltan números.');if(p.acepta!=='Sí')return er('Marca que has leído el aviso de privacidad.');
+ b.disabled=true;let r='ok';try{if(PUB.prueba){const{modo:m,web,acepta,...d}=p;for(const k in d)if(d[k]==='')delete d[k];if(modo==='ejemplo')await guardar(m==='vender'?'propietarios':'interesados',null,{...d,estado:'Nuevo',canal:'Web',via:'formulario',origen:'Propio',fecha:hoy()})}else r=await pedir('/rest/v1/rpc/vv_inmo_entrada',{p})}catch(e){r='error'}
+ if(r!=='ok'){b.disabled=false;return er(r==='espera'?'Hay muchas solicitudes ahora mismo. Prueba en un rato.':'No se ha enviado. Tus datos siguen aquí: prueba otra vez.')}
+ const h=PUB.datos.casas.find(x=>x.id===PUB.casa);let w=String(PUB.datos.whatsapp||'').replace(/\D/g,'').replace(/^00/,'');if(w.length===9)w='34'+w;
+ el.innerHTML=`<div class="pub"><div class="top"><div class="marca">${ico('inmuebles')}Vivana</div><h1>Recibido, ${esc(p.nombre.split(' ')[0])}</h1><p>Te escribo en cuanto pueda.</p></div>${w&&!PUB.prueba?`<a class="b bien ancho" href="https://wa.me/${w}?text=${encodeURIComponent(`Hola, soy ${p.nombre}.`+(h?` Me interesa la casa ${h.d.codigo||h.d.zona}.`:''))}">${ico('msg')}Abrir WhatsApp</a>`:''}${PUB.prueba?`<p>${modo==='ejemplo'?'Esta prueba ya está en Hoy, por contestar.':'Es una vista previa: no se ha guardado.'}</p>`:''}<div class="bs"><button class="b" data-a="otra">Enviar otra</button></div></div>`;if(PUB.prueba)pintar()}
+async function iniciarPub(){const c=(/[?&]c=([\w-]{1,12})/.exec(location.search)||[])[1];$('#raiz').innerHTML='<div class="pub"></div>';let d;try{d=await pedir('/rest/v1/rpc/vv_inmo_publico',{})}catch(e){d={activo:false,casas:[]}}const h=c&&d.casas.find(x=>llano(x.d.codigo)===llano(c));if(h)PUB.casa=h.id;document.title='Vivana';pintarPub($('#raiz'),d,false)}
+
+/* ---------- Ejemplos: personas, casas y teléfonos inventados ---------- */
+function ejemplos(){const m0=k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-k);d.setDate(Math.min(5,28));return iso(d)};const v=huecos.call(null),L=[];const p=(s,id,d)=>L.push({id,s,d});
+ const f=v.length?v:[[mas(1),['17:00']]],a=f[0],b=f[1]||f[0];
+ p('ajustes','aj',{agente:'',whatsapp:'',colaborador:'Agencia ejemplo',fijo:500,tarde:'17-20',finde:'10-19',precios:'Centro = 2.400\nPlaya = 3.200\nLas Lomas = 2.700'});
+ p('inmuebles','h1',{codigo:'V1',tipo:'Piso',zona:'Centro',precio:185000,hab:2,banos:1,m2:74,origen:'Colaborador',estado:'Disponible',publicada:'Sí',extras:['Terraza','Ascensor'],papeles:['Nota simple','IBI'],direccion:'Calle Ejemplo 1',notas:'Casa de ejemplo'});
+ p('inmuebles','h2',{codigo:'V2',tipo:'Ático',zona:'Playa',precio:320000,hab:3,banos:2,m2:98,origen:'Propio',estado:'Disponible',publicada:'Sí',extras:['Terraza','Piscina','Vistas mar','Garaje'],papeles:PAPELES,direccion:'Paseo Ejemplo 2',notas:'Casa de ejemplo'});
+ p('inmuebles','h3',{codigo:'V3',tipo:'Adosado',zona:'Las Lomas',precio:275000,hab:3,banos:2,m2:120,origen:'Colaborador',estado:'Por grabar',publicada:'No',extras:['Jardín','Garaje'],papeles:[],direccion:'Avenida Ejemplo 3',notas:'Casa de ejemplo'});
+ p('interesados','i1',{nombre:'Lucía Ejemplo',telefono:'000000001',canal:'TikTok',origen:'Propio',inmueble:'h1',estado:'Nuevo',fecha:hoy(),notas:'¿Sigue disponible? ¿Cuánto cuesta?'});
+ p('interesados','i2',{nombre:'Marcos Ejemplo',telefono:'000000002',canal:'Idealista',origen:'Colaborador',inmueble:'h1',presupuesto:190000,zonas:'Centro',hab:2,financiacion:'Hipoteca lista',plazo:'1-3 meses',estado:'Visita',proximo:mas(1,a[0]),fecha:mas(-4),avisos:'No'});
+ p('interesados','i3',{nombre:'Elena Ejemplo',telefono:'000000003',canal:'WhatsApp',origen:'Propio',presupuesto:340000,zonas:'Playa, Las Lomas',hab:3,financiacion:'Sin hipoteca',plazo:'3-6 meses',estado:'Contactado',proximo:hoy(),fecha:mas(-9),avisos:'Sí'});
+ p('interesados','i4',{nombre:'Iván Ejemplo',telefono:'000000004',canal:'TikTok',origen:'Propio',inmueble:'h2',presupuesto:280000,zonas:'Las Lomas',hab:3,financiacion:'Por buscar',estado:'Contactado',proximo:mas(2),fecha:mas(-2),avisos:'Sí'});
+ p('visitas','v1',{interesado:'i2',inmueble:'h1',fecha:a[0],hora:a[1][0],estado:'Pendiente'});
+ p('visitas','v2',{interesado:'i3',inmueble:'h2',fecha:b[0],hora:b[1].at(-1),estado:'Pendiente'});
+ p('propietarios','p1',{nombre:'Rosa Ejemplo',telefono:'000000005',zona:'Centro',tipo:'Piso',m2:85,hab:3,importe:210000,plazo:'3-6 meses',anunciada:'No',exclusiva:'Sí',estado:'Nuevo',fecha:hoy()});
+ [4,3,2,1].forEach(k=>p('dinero','f'+k,{concepto:'Fijo mensual',clase:'Fijo',importe:500,fecha:m0(k),estado:'Cobrado'}));
+ p('dinero','c1',{concepto:'Venta de ejemplo',clase:'Comisión',importe:1200,fecha:m0(2),estado:'Cobrado'});p('dinero','c2',{concepto:'Alquiler de ejemplo',clase:'Comisión',importe:400,fecha:m0(1),estado:'Cobrado'});p('dinero','c3',{concepto:'Venta reservada',clase:'Comisión',importe:1500,fecha:hoy(),estado:'Pendiente'});
+ return L}
+
+/* ---------- Arranque ---------- */
+function sitio(){const g=mem.leer('sitio_'+modo);if(g&&(SEC[g.sec]||['hoy','ajustes'].includes(g.sec))){E.sec=g.sec;E.filtro=g.filtro||{}}else{E.sec='hoy';E.filtro={}}E.abierto=null}
+function iniciarEjemplo(){modo='ejemplo';const g=mem.leer('ejemplo');regs=Array.isArray(g)&&g.length?g:ejemplos();sitio();pintar()}
+async function iniciarReal(){regs=await rpc('vv_inmo_cargar',{});modo='real';sitio();pintar()}
+function pintarEntrar(m){$('#raiz').innerHTML=`<form class="entrar" id="entrar"><div class="marca">${ico('inmuebles')}Vivana</div><h1>Entrar</h1><label class="c"><span>Correo</span><input type="email" name="u" autocomplete="username" required></label><label class="c"><span>Contraseña</span><input type="password" name="p" autocomplete="current-password" required></label><p class="err" role="alert">${esc(m||'')}</p><button class="b ancho">Entrar</button><div style="height:12px"></div><button type="button" class="b ancho" style="border-color:var(--linea)" data-a="ejemplo">Ver ejemplo</button></form>`;
+ $('#entrar').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.b'),er=f.querySelector('.err');b.disabled=true;er.textContent='';try{ponSesion(await pedir('/auth/v1/token?grant_type=password',{email:f.u.value.trim(),password:f.p.value}));await iniciarReal()}catch(x){b.disabled=false;er.textContent=x.estado===400?'El correo o la contraseña no coinciden.':x.estado===403||x.estado===401?'Esta cuenta no tiene acceso a los datos.':'No hay conexión. Prueba otra vez.'}}}
+async function arrancar(){
+ if(location.hash==='#casas')return iniciarPub();
+ if(location.hash==='#ejemplo'||!/(\.github\.io|^localhost|vivana\.site)$/.test(location.hostname))return iniciarEjemplo();
+ sesion=mem.leer('sesion');if(!sesion)return pintarEntrar();
+ try{await iniciarReal()}catch(e){if(e.estado===400||e.estado===401||e.estado===403){mem.quitar('sesion');sesion=null;pintarEntrar('Vuelve a entrar.')}else{$('#raiz').innerHTML=`<div class="entrar"><div class="marca">${ico('inmuebles')}Vivana</div><h1>Sin conexión</h1><button class="b ancho" onclick="location.reload()">Probar otra vez</button></div>`}}}
+async function versionNueva(){if(!/\.github\.io$|vivana\.site$/.test(location.hostname)||location.hash==='#casas')return;try{const v=(await(await fetch('../version.json?'+Date.now(),{cache:'no-store'})).json()).version;if(v&&v!==VERSION){const a=document.createElement('div');a.className='aviso';a.innerHTML='<span>Nueva versión</span><button>Actualizar</button>';a.querySelector('button').onclick=()=>location.reload();document.body.append(a)}}catch(e){}}
+addEventListener('hashchange',()=>location.reload());
+arrancar().finally(versionNueva);document.addEventListener('visibilitychange',()=>{if(!document.hidden){versionNueva();if(modo==='real'&&!M)rpc('vv_inmo_cargar',{}).then(r=>{if(!M){regs=r;pintar()}}).catch(()=>{})}});
+if('serviceWorker'in navigator&&/\.github\.io$/.test(location.hostname))navigator.serviceWorker.register('../sw.js').catch(()=>{});
+</script>
+</body>
+</html>
