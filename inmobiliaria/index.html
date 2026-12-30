@@ -85,7 +85,7 @@ h2 b{margin-left:auto;min-width:28px;height:28px;padding:0 8px;border-radius:14p
 .paso .tx{flex:1;min-width:0}.paso strong{display:block}.paso small{display:block;color:var(--suave);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .paso.ya{color:var(--bien)}.paso.ya strong{font-weight:500;color:var(--suave)}
 nav{position:fixed;z-index:6;left:0;right:0;bottom:0;background:var(--papel);box-shadow:0 -2px 14px #0b2a361c;padding-bottom:env(safe-area-inset-bottom)}
-nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:.8fr 1.2fr 1.15fr 1.05fr .8fr}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 8px;font-size:12px;font-weight:600;color:var(--suave);position:relative;min-height:62px}
 nav button svg.i{width:25px;height:25px}
 nav button.si{color:var(--c);font-weight:750}nav button.si::before{content:"";position:absolute;top:0;left:26%;right:26%;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
@@ -156,11 +156,12 @@ label.c,.c{display:block;margin-bottom:17px}
 <div id="raiz"></div>
 <script>
 'use strict';
-const VERSION='V0.11';
+const VERSION='V0.12';
 // Lo que cambia en cada versión, la más nueva arriba. comprobar.js no deja publicar si falta la actual.
 const NOVEDADES=[
- ['V0.11','2026-12-30',['Botón «Exclusiva» en cada propietario, para enseñarle las dos opciones: con exclusiva al 4,5 % y sin exclusiva al 5 %.','La opción elegida queda guardada en su ficha.']],
- ['V0.10','2026-12-30',['Botón «Reserva» en Interesados e Inmuebles: el cliente elige día y hora desde su enlace.','Las visitas que reserva el cliente salen solas en Visitas, marcadas como «Por el cliente».']],
+ ['V0.12','2026-12-30',['El menú de abajo separa Compradores (antes Interesados) y Vendedores (antes Propietarios).','Visitas pasa a Más. Las próximas siguen en Hoy.']],
+ ['V0.11','2026-12-30',['Botón «Exclusiva» en cada vendedor, para enseñarle las dos opciones: con exclusiva al 4,5 % y sin exclusiva al 5 %.','La opción elegida queda guardada en su ficha.']],
+ ['V0.10','2026-12-30',['Botón «Reserva» en Compradores e Inmuebles: el cliente elige día y hora desde su enlace.','Las visitas que reserva el cliente salen solas en Visitas, marcadas como «Por el cliente».']],
  ['V0.09','2026-12-30',['Al actualizar se abre esta ventana con todo lo que ha cambiado.']]
 ];
 const BASE='https://paikdysntzxjjymifvsq.supabase.co',CLAVE='sb_publishable_y4lo0aOLn8LCBvwrNf0VdQ_82Vt3IYr'; // clave pública, pensada para la web
@@ -211,7 +212,7 @@ const FINAN=['Sin hipoteca','Hipoteca lista','Informado','Por buscar'];
 const EXTRAS=['Terraza','Piscina','Jardín','Garaje','Ascensor','Aire','Amueblado','Vistas mar','Cerca playa'];
 const PAPELES=['Nota simple','Certificado energético','IBI','Comunidad','Encargo'];
 const SEC={
- interesados:{n:'Interesados',uno:'interesado',est:['Nuevo','Contactado','Visita','Negociando','Cerrado','Descartado'],campos:[
+ interesados:{n:'Compradores',uno:'comprador',est:['Nuevo','Contactado','Visita','Negociando','Cerrado','Descartado'],campos:[
   ['nombre','Nombre','texto'],['telefono','Teléfono','tel'],['canal','Canal','una',['TikTok','WhatsApp','Idealista','Web','Conocido']],['origen','Origen','una',['Propio','Colaborador']],['inmueble','Casa vista','inm'],
   ['zonas','Zonas','texto','Separadas por comas'],['presupuesto','Presupuesto','num'],['tipo','Tipo','una',TIPOS],['hab','Habitaciones mínimas','num'],['financiacion','Financiación','una',FINAN],['plazo','Plazo','una',PLAZOS],
   ['proximo','Próximo contacto','fecha'],['avisos','Quiere avisos','una',['Sí','No']],['notas','Notas','area']]},
@@ -219,8 +220,8 @@ const SEC={
   ['codigo','Código','texto'],['tipo','Tipo','una',TIPOS],['zona','Zona','texto'],['precio','Precio','num'],['hab','Habitaciones','num'],['banos','Baños','num'],['m2','Metros','num'],['origen','Origen','una',['Propio','Colaborador']],
   ['extras','Extras','varias',EXTRAS],['video','Vídeo TikTok','texto','Enlace del vídeo'],['publicada','En tu página','una',['Sí','No']],['direccion','Dirección','texto','Solo la ves tú'],['papeles','Papeles listos','varias',PAPELES],['notas','Notas','area']]},
  visitas:{n:'Visitas',uno:'visita',est:['Pendiente','Hecha','Anulada'],campos:[
-  ['interesado','Interesado','int'],['inmueble','Casa','inm'],['cuando','Día y hora','hueco'],['resultado','Resultado','una',['Le gusta','Lo piensa','No encaja','Hace oferta']],['notas','Notas','area']]},
- propietarios:{n:'Propietarios',uno:'propietario',est:['Nuevo','Contactado','Valorada','Captada','Descartado'],campos:[
+  ['interesado','Comprador','int'],['inmueble','Casa','inm'],['cuando','Día y hora','hueco'],['resultado','Resultado','una',['Le gusta','Lo piensa','No encaja','Hace oferta']],['notas','Notas','area']]},
+ propietarios:{n:'Vendedores',uno:'vendedor',est:['Nuevo','Contactado','Valorada','Captada','Descartado'],campos:[
   ['nombre','Nombre','texto'],['telefono','Teléfono','tel'],['zona','Zona','texto'],['tipo','Tipo','una',TIPOS],['m2','Metros','num'],['hab','Habitaciones','num'],['importe','Quiere recibir','num'],['plazo','Plazo','una',PLAZOS],
   ['anunciada','Anunciada','una',['No','Por su cuenta','Con agencia']],['exclusiva','Exclusiva','una',['Sí','No']],['proximo','Próximo contacto','fecha'],['notas','Notas','area']]},
  dinero:{n:'Dinero',uno:'ingreso',est:['Pendiente','Cobrado'],campos:[
@@ -368,7 +369,7 @@ function pHoy(){const p=pendientes(),h=new Date().getHours(),ag=confReal().agent
  p.encajes.length?`<h2 id="g_encajes" style="${color('dinero')};scroll-margin-top:76px">${ico('inmuebles')}Encajes nuevos<b>${p.encajes.length}</b></h2>${p.encajes.map(x=>`<div class="t" style="${color('dinero')};padding:3px 13px"><div class="enc" style="border:0">${mini(x.h)}<div class="tx"><strong>${esc(nombreInt(x.i))}</strong><small>${esc([x.h.d.tipo,x.h.d.zona].filter(Boolean).join(' · '))} · ${eur(x.h.d.precio)}</small></div><button class="b" data-a="responder" data-id="${esc(x.i.id)}" data-h="${esc(x.h.id)}">Avisar</button></div></div>`).join('')}`:''].join('')+(n?'':vacio('ok','Todo al día','Aprovecha para publicar una casa o repasar chats.',`<span style="${color('inmuebles')}">${bot('nuevo','inmuebles','inmuebles','Añadir casa')}</span><span style="${color('interesados')}">${bot('pegar','','pegar','Pegar chat')}</span>`))}
 function embudo(s,f){const l=vivos(s),c=SEC[s].est.map(e=>[e,l.filter(r=>r.d.estado===e).length]);return`<div class="emb"><div class="tira">${c.filter(x=>x[1]).map(([e,n])=>`<i style="flex:${n};background:${EC[e]}">${n}</i>`).join('')}</div><div class="ops">${c.map(([e,n])=>`<button class="${f===e?'si':''}" style="--c:${n?EC[e]:'var(--suave)'}" aria-pressed="${f===e}" data-a="filtro" data-v="${e}"><span>${e}</span><b>${n}</b></button>`).join('')}</div></div>`}
 function semana(){const l=vivos('visitas').filter(v=>v.d.estado==='Pendiente');return`<div class="sem">${[0,1,2,3,4,5,6].map(k=>{const f=mas(k),n=l.filter(v=>v.d.fecha===f).length,h=(huecos().find(x=>x[0]===f)||[0,[]])[1].length;return`<button class="${n?'hay':''} ${E.dia===f?'si':''}" data-a="dia" data-v="${f}" aria-label="${dia(f)}: ${n} visitas, ${h} huecos">${DIAS[new Date(f+'T12:00').getDay()].slice(0,3)}<b>${+f.slice(8)}</b><i>${n||(h?'+'+h:'')}</i></button>`}).join('')}</div>`}
-const VACIOS={interesados:['Sin interesados','Pega un chat de TikTok y la ficha se hace sola.'],inmuebles:['Sin casas','Añade la primera con su precio y sus fotos.'],visitas:['Sin visitas','Elige persona, casa y uno de tus huecos.'],propietarios:['Sin propietarios','Quien quiera vender su casa entra aquí.'],dinero:['Sin ingresos','Apunta comisiones y tu fijo del mes.']};
+const VACIOS={interesados:['Sin compradores','Pega un chat de TikTok y la ficha se hace sola.'],inmuebles:['Sin casas','Añade la primera con su precio y sus fotos.'],visitas:['Sin visitas','Elige persona, casa y uno de tus huecos.'],propietarios:['Sin vendedores','Quien quiera vender su casa entra aquí.'],dinero:['Sin ingresos','Apunta comisiones y tu fijo del mes.']};
 function pLista(s){const f=E.filtro[s]||'',b=llano(E.busca);let l=vivos(s).filter(r=>(!f||r.d.estado===f||(f==='Colaborador'&&r.d.origen==='Colaborador'))&&(!b||llano(JSON.stringify({...r.d,fotos:0,portada:0})).includes(b))&&(s!=='visitas'||!E.dia||r.d.fecha===E.dia)&&(s!=='dinero'||!E.mes||String(r.d.fecha).startsWith(E.mes)));
  if(s==='visitas')l.sort((x,y)=>(x.d.estado==='Pendiente'?0:1)-(y.d.estado==='Pendiente'?0:1)||(x.d.fecha+x.d.hora).localeCompare(y.d.fecha+y.d.hora));else if(s==='dinero')l.sort((x,y)=>String(y.d.fecha).localeCompare(String(x.d.fecha)));else l.reverse();
  const co=vivos(s).some(r=>r.d.origen==='Colaborador'),libres=s==='visitas'&&E.dia?(huecos().find(x=>x[0]===E.dia)||[0,[]])[1]:[];
@@ -393,8 +394,8 @@ function pAjustes(){const c=confReal(),v=AJ.map(a=>fila(a[1],a[2]==='num'?eur(c[
  ${temaDe()}<div class="bs">${modo==='ejemplo'?bot('reponer','','hoy','Reponer ejemplos'):`${hayEjemplos()?bot('quitarej','','borrar','Quitar ejemplos','mal'):bot('ponerej','','inmuebles','Poner ejemplos')}${bot('salir','','salir','Salir','mal')}`}</div>`}
 function pintar(){
  if(!modo)return;const p=pendientes(),n=p.nuevos.length+p.seguir.length+p.visitas.length+p.encajes.length,s=E.sec,tit={hoy:'Vivana',ajustes:'Ajustes',correcciones:'Reportes'}[s]||SEC[s].n,y=scrollY;
- const nb=(k,t,c)=>`<button data-a="ir" data-id="${k}" class="${s===k||(k==='mas'&&!['hoy','interesados','inmuebles','visitas'].includes(s))?'si':''}" style="--c:var(--${k==='hoy'||k==='mas'?'marca':k})">${ico(k)}${t}${c?`<i>${c}</i>`:''}</button>`;
- $('#raiz').innerHTML=`<div id="app"><header style="--k:var(--k-${s==='hoy'?'marca':s})"><h1>${tit}</h1>${hayEjemplos()||modo==='ejemplo'?'<span class="ejemplo">Con ejemplos</span>':''}${version()}</header><main>${s==='hoy'?pHoy():s==='ajustes'?pAjustes():s==='correcciones'?pReportes():pLista(s)}</main></div><nav aria-label="Menú"><div>${nb('hoy','Hoy',n)}${nb('interesados','Interesados')}${nb('inmuebles','Inmuebles')}${nb('visitas','Visitas')}${nb('mas','Más')}</div></nav>`;
+ const nb=(k,t,c)=>`<button data-a="ir" data-id="${k}" class="${s===k||(k==='mas'&&!['hoy','interesados','propietarios','inmuebles'].includes(s))?'si':''}" style="--c:var(--${k==='hoy'||k==='mas'?'marca':k})">${ico(k)}${t}${c?`<i>${c}</i>`:''}</button>`;
+ $('#raiz').innerHTML=`<div id="app"><header style="--k:var(--k-${s==='hoy'?'marca':s})"><h1>${tit}</h1>${hayEjemplos()||modo==='ejemplo'?'<span class="ejemplo">Con ejemplos</span>':''}${version()}</header><main>${s==='hoy'?pHoy():s==='ajustes'?pAjustes():s==='correcciones'?pReportes():pLista(s)}</main></div><nav aria-label="Menú"><div>${nb('hoy','Hoy',n)}${nb('interesados','Compradores')}${nb('propietarios','Vendedores')}${nb('inmuebles','Inmuebles')}${nb('mas','Más')}</div></nav>`;
  $('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--k-'+(s==='hoy'?'marca':s)).trim();
  scrollTo(0,y);verFotos();boton();mem.poner('sitio_'+modo,{sec:s,filtro:E.filtro})}
 
@@ -513,7 +514,7 @@ async function subirFotos(id,fs){const r=por(id);if(!r||!fs.length)return;avisar
 
 /* ---------- Acciones ---------- */
 const A={
- ir(id){if(id==='mas'){E.panel=1;const c=document.createElement('div');c.className='capa';const rp=vivos('correcciones').filter(r=>abierto(r.d)).length,op=(a,i,s,ic,t,n)=>`<button class="op" style="${color(s)}" data-a="${a}" data-id="${i}"><span>${ico(ic)}</span>${t}<b>${n||''}</b></button>`;c.innerHTML=`<div role="dialog" aria-label="Más"><div class="arr"><div class="marca">${ico('inmuebles')}Vivana</div>${version()}</div>${['propietarios','dinero'].map(s=>op('ir',s,s,s,SEC[s].n,vivos(s).length)).join('')}${op('pagina','','inmuebles','web','Tu página')}${op('ir','correcciones','correcciones','marcar','Reportes',rp)}${op('ir','ajustes','ajustes','ajustes','Ajustes')}</div>`;document.body.append(c);arrastrar(c.firstChild,c,cerrar,1);mide.observe(c.firstChild);colocar();ESTRECHO();return}cerrar();E.sec=id;E.abierto=null;E.busca='';E.dia=E.mes='';pintar();scrollTo(0,0)},
+ ir(id){if(id==='mas'){E.panel=1;const c=document.createElement('div');c.className='capa';const rp=vivos('correcciones').filter(r=>abierto(r.d)).length,op=(a,i,s,ic,t,n)=>`<button class="op" style="${color(s)}" data-a="${a}" data-id="${i}"><span>${ico(ic)}</span>${t}<b>${n||''}</b></button>`;c.innerHTML=`<div role="dialog" aria-label="Más"><div class="arr"><div class="marca">${ico('inmuebles')}Vivana</div>${version()}</div>${['visitas','dinero'].map(s=>op('ir',s,s,s,SEC[s].n,vivos(s).length)).join('')}${op('pagina','','inmuebles','web','Tu página')}${op('ir','correcciones','correcciones','marcar','Reportes',rp)}${op('ir','ajustes','ajustes','ajustes','Ajustes')}</div>`;document.body.append(c);arrastrar(c.firstChild,c,cerrar,1);mide.observe(c.firstChild);colocar();ESTRECHO();return}cerrar();E.sec=id;E.abierto=null;E.busca='';E.dia=E.mes='';pintar();scrollTo(0,0)},
  enhueco(_,b){editar('visitas',null,{estado:'Pendiente',fecha:b.dataset.f,hora:b.dataset.v})},
  async tema(_,b){const antes=claro()?'claro':'oscuro',v=b.dataset.v,pon=async t=>{ponTema(t);const a=vivos('ajustes')[0];pintar();await guardar('ajustes',a&&a.id,{...(a?a.d:{}),tema:t});pintar()};if(v===antes)return;try{await pon(v);avisar('Tema '+v,()=>pon(antes))}catch(e){fallo(e)}},
  pasos(){E.pasos=!(E.pasos??true);pintar()},
@@ -552,7 +553,7 @@ const A={
  async enlazar(_,b){const d=recoger($('.modal'),SEC.visitas.campos.slice(0,2)),i=por(d.interesado),h=por(d.inmueble),mal=t=>{b.disabled=false;$('#err').textContent=t};if(!i||!h)return mal('Elige a la persona y la casa.');if(h.d.estado!=='Disponible')return mal('Esa casa no está disponible.');b.disabled=true;try{const c=modo==='real'?await rpc('vv_inmo_enlace',{p_interesado:i.id,p_inmueble:h.id}):'ejemplo';mensaje(i,null,`Hola${pila(i.d)?' '+pila(i.d):''}, ${firma()}.\nPara ver la casa${h.d.zona?' de '+h.d.zona:''}, elige aquí el día y la hora que mejor te vengan:\n${CITA.url}${c}`)}catch(e){mal(e.estado?'No se ha creado. Prueba otra vez.':'Sin conexión. Prueba otra vez.')}},
  exclusiva(id){const r=por(id),v=r.d.exclusiva,x=k=>`data-a="acuerdo" data-id="${esc(id)}" data-v="${k}" aria-pressed="${v===k}"`,el=k=>v===k?`<em>${ico('ok')}Elegida</em>`:'';M={s:'propietarios'};abrirModal('Tu venta','propietarios',`<button class="exc" ${x('si')}><span class="et">Recomendada</span>${el('si')}<strong>Con exclusiva</strong><span class="pc">4,5 %<small>de comisión</small></span>${[['foto','Fotografía profesional'],['video','Tour virtual'],['web','Destacado en portales']].map(([i,t])=>`<span class="inc">${ico(i)}${t}</span>`).join('')}</button><button class="sinx" ${x('no')}><span>Sin exclusiva${el('no')}</span><span>5 %<small>de comisión</small></span></button>`)},
  acuerdo(id,b){const v=b.dataset.v;cerrar();cambiar(id,{exclusiva:v},ACUERDO[v][0])},
- captar(id){const d=por(id).d;editar('inmuebles',null,{estado:'Por grabar',codigo:codigoNuevo(),origen:'Propio',publicada:'No',tipo:d.tipo,zona:d.zona,m2:d.m2,hab:d.hab,notas:'Propietario: '+(d.nombre||'')+' '+(d.telefono||'')});M.propietario=id},
+ captar(id){const d=por(id).d;editar('inmuebles',null,{estado:'Por grabar',codigo:codigoNuevo(),origen:'Propio',publicada:'No',tipo:d.tipo,zona:d.zona,m2:d.m2,hab:d.hab,notas:'Vendedor: '+(d.nombre||'')+' '+(d.telefono||'')});M.propietario=id},
  pastilla(_,b){b.closest('.modal')?.setAttribute('data-sucio','1');const g=b.parentElement,era=b.classList.contains('si');if(g.dataset.tipo==='una')g.querySelectorAll('.si').forEach(x=>{x.classList.remove('si');x.setAttribute('aria-pressed',false)});b.classList.toggle('si',!era);b.setAttribute('aria-pressed',!era);if(g.dataset.k==='modo')modoPub(b.dataset.v)},
  hueco(_,b){$('.modal').dataset.sucio='1';$('.modal').querySelectorAll('[data-a=hueco].si').forEach(x=>x.classList.remove('si'));b.classList.add('si');M.d.fecha=b.dataset.f;M.d.hora=b.dataset.v},
  async guardar(_,b){const{s,id}=M,prop=M.propietario,d=recoger($('.modal'),SEC[s].campos),mal=MINIMO[s](d);if(mal){$('#err').textContent=mal;$('#err').scrollIntoView({block:'center'});return}
