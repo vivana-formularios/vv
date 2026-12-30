@@ -6,3 +6,5 @@ Apps del proyecto VV (Método DGA). Este repositorio es público: solo código, 
 - `casas/`: dirección corta de la página pública.
 - `base/`: funciones de la base de datos.
 - `herramientas/comprobar.js`: prueba la app a 390 px antes de publicar.
+- `herramientas/publicar.sh`: pone la versión, pasa las comprobaciones y guarda. No deja seguir si falla una norma.
+- `tipos/`: letras Bricolage Grotesque y Figtree (licencia OFL).
