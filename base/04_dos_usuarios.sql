@@ -55,8 +55,7 @@ begin
   return new;
 end $$;
 revoke all on function vv.firmar_reporte() from public, anon, authenticated;
-drop trigger if exists t_firmar_reporte on vv.registros;
-create trigger t_firmar_reporte before insert or update on vv.registros for each row execute function vv.firmar_reporte();
+create or replace trigger t_firmar_reporte before insert or update on vv.registros for each row execute function vv.firmar_reporte();
 
 -- Lo que Claude puede hacer ya: órdenes y peticiones con visto bueno.
 create or replace function vv.reportes_pendientes() returns jsonb
