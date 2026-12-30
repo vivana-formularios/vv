@@ -23,7 +23,7 @@ language sql stable security invoker set search_path to '' as $$
     and r.datos->>'estado' in ('Pendiente', 'Revisado');
 $$;
 
--- Cerrar un reporte: exige la respuesta y la versión que lo arregla. diana lo ve en el detalle.
+-- Cerrar un reporte: exige la respuesta y la versión que lo arregla. Se ve en el detalle.
 create or replace function vv.cerrar_reporte(p_id bigint, p_respuesta text, p_version text) returns boolean
 language plpgsql volatile security invoker set search_path to '' as $$
 begin
